@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Autorização recebida</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f3f6fb; color: #25324a;
+           display: grid; place-items: center; min-height: 100vh; margin: 0; }
+    .box { background: #fff; border: 1px solid #e1e7f0; border-radius: 12px;
+           padding: 28px; max-width: 560px; width: calc(100% - 32px); }
+    code { display: block; word-break: break-all; background: #eef2f8;
+           padding: 12px; border-radius: 8px; margin: 12px 0; }
+    button { background: #2563eb; color: #fff; border: 0; border-radius: 7px;
+             padding: 10px 16px; cursor: pointer; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Autorização recebida</h2>
+    <p id="msg">Processando…</p>
+    <code id="code" hidden></code>
+    <button id="copy" hidden>Copiar código</button>
+    <p style="font-size:13px;color:#67758c">
+      Use este código no seu aplicativo local. Ele expira rápido e vale uma única vez.
+      Não compartilhe com ninguém.
+    </p>
+  </div>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const code = params.get("code");
+    const error = params.get("error");
+    const msg = document.getElementById("msg");
+
+    if (code) {
+      msg.textContent = "Copie o código abaixo:";
+      const el = document.getElementById("code");
+      el.textContent = code;
+      el.hidden = false;
+      const btn = document.getElementById("copy");
+      btn.hidden = false;
+      btn.onclick = () => navigator.clipboard.writeText(code)
+        .then(() => btn.textContent = "Copiado!");
+      history.replaceState(null, "", location.pathname);
+    } else if (error) {
+      msg.textContent = "A autorização falhou: " + error;
+    } else {
+      msg.textContent = "Nenhum código de autorização encontrado nesta URL.";
+    }
+  </script>
+</body>
+</html>
